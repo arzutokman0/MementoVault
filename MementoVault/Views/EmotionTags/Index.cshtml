@@ -1,0 +1,17 @@
+@model IEnumerable<MementoVault.Models.EmotionTag>
+@{ ViewData["Title"] = "Duygularım"; }
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Duygu Dünyası ✨</h2>
+        <a asp-action="Create" class="btn btn-primary rounded-pill">Yeni Duygu Ekle</a>
+    </div>
+    <table class="table table-hover">
+        <thead><tr><th>Kayıtlı Emojili Duygular</th></tr></thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr><td class="fs-5">@item.TagName</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

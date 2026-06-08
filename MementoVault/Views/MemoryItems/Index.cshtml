@@ -1,0 +1,72 @@
+@model IEnumerable<MementoVault.Models.MemoryItem>
+
+@{
+    ViewData["Title"] = "Hatıra Defterim";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 style="color: #6a11cb; font-weight: 800; letter-spacing: -1px;">Hatıra Defterim ✨</h2>
+        <a asp-action="Create" class="btn gradient-btn">
+            <i class="bi bi-plus-lg"></i> Yeni Anı Ekle
+        </a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model) {
+            <div class="col-md-6 col-lg-6 mb-4">
+                <div class="card memory-card h-100">
+                    <div class="row g-0 h-100">
+                        
+                        <div class="col-md-5 photo-placeholder">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="img-fluid" style="object-fit: cover; height: 100%; width: 100%;" alt="Anı Fotoğrafı">
+                            }
+                            else
+                            {
+                                <span>📸</span>
+                            }
+                        </div>
+
+                        <div class="col-md-7">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h4 class="card-title" style="font-weight: 700; color: #333;">@item.Title</h4>
+                                
+                                <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 10px;">
+                                    📅 @item.DateCreated.ToShortDateString() 
+                                    @if(item.Time.HasValue) { <span>| ⏰ @item.Time.Value.ToString(@"hh\:mm")</span> }
+                                </p>
+
+                                <p class="card-text" style="color: #555; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                                    @item.Description
+                                </p>
+
+                                <div class="mt-auto">
+                                    @if(item.EmotionTag != null)
+                                    {
+                                        <span class="badge rounded-pill bg-light text-dark border mb-2">@item.EmotionTag.TagName</span>
+                                    }
+                                    
+                                    @if(!string.IsNullOrEmpty(item.Song))
+                                    {
+                                        <div class="p-2 mb-3 rounded" style="background-color: #f8f9fa; border-left: 4px solid #a18cd1;">
+                                            <small class="text-muted">💿 O Günün Şarkısı:</small><br />
+                                            <strong>@item.Song 🎵</strong>
+                                        </div>
+                                    }
+
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary rounded-pill w-100">Düzenle</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-pill w-100">Sil</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

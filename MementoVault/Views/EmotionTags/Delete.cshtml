@@ -1,0 +1,15 @@
+@model MementoVault.Models.EmotionTag
+@{ ViewData["Title"] = "Duygu Ekle"; }
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card p-4 shadow-sm" style="border-radius: 20px;">
+        <h4 class="mb-3 text-center">Yeni Bir Duygu Tanımla 🎭</h4>
+        <form asp-action="Create">
+            <div class="form-group mb-4">
+                <label asp-for="TagName" class="form-label fw-bold">Duygu Adı ve Emoji</label>
+                <input asp-for="TagName" class="form-control rounded-pill" placeholder="Örn: Mutlu 😊 veya Hüzünlü 🌧️" />
+            </div>
+            <button type="submit" class="btn btn-success rounded-pill w-100">Duyguyu Hafızaya Al</button>
+        </form>
+    </div>
+</div>
